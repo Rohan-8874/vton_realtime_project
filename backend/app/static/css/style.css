@@ -1,0 +1,339 @@
+/* ============================================
+   Virtual Try-On — Main Stylesheet
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #09090b;
+    color: #fafafa;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* ---------- Layout ---------- */
+.app-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+.mirror-section {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 320px;
+    height: 100vh;
+    background: #fff;
+    color: #18181b;
+    border-left: 1px solid #e4e4e7;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- Video / Canvas ---------- */
+#webcam {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+#pose-canvas,
+#overlay-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    transform: scaleX(-1);
+}
+
+#pose-canvas { z-index: 10; }
+#overlay-canvas { z-index: 20; }
+
+/* ---------- AI Status ---------- */
+.ai-status {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    z-index: 30;
+}
+
+.ai-status.loading { background: #eab308; color: #000; }
+.ai-status.active  { background: #22c55e; color: #fff; }
+.ai-status.inactive { background: rgba(239,68,68,.8); color: #fff; }
+
+/* ---------- Controls ---------- */
+.controls-panel {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: rgba(0,0,0,.7);
+    color: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.control-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn {
+    padding: 6px 12px;
+    border: 1px solid #555;
+    border-radius: 6px;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all .15s;
+}
+
+.btn:hover { background: rgba(255,255,255,.15); }
+.btn.active { background: #3b82f6; border-color: #3b82f6; }
+.btn-sm { padding: 4px 10px; font-size: 11px; }
+
+.btn-primary {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    color: #fff;
+    width: 100%;
+    padding: 8px;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.btn-primary:hover { background: #2563eb; }
+
+.btn-secondary {
+    background: transparent;
+    border-color: #3b82f6;
+    color: #3b82f6;
+    width: 100%;
+    padding: 8px;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.btn-secondary:hover { background: rgba(59,130,246,.1); }
+
+/* ---------- Debug info ---------- */
+.debug-info {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- Overlays ---------- */
+.step-prompt {
+    position: absolute;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,.8);
+    color: #fff;
+    padding: 16px 32px;
+    border-radius: 999px;
+    font-size: 18px;
+    font-weight: 500;
+    z-index: 30;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .5; }
+}
+
+/* ---------- Camera Error ---------- */
+.camera-error {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,.85);
+    z-index: 35;
+    gap: 12px;
+}
+
+.camera-error-icon {
+    font-size: 64px;
+}
+
+.camera-error-text {
+    color: #fff;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.camera-error-hint {
+    color: #a1a1aa;
+    font-size: 14px;
+    max-width: 400px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* ---------- Sidebar sections ---------- */
+.sidebar-section {
+    padding: 16px;
+    border-bottom: 1px solid #e4e4e7;
+}
+
+.sidebar-section h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+/* ---------- Brands ---------- */
+.brands-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.brand-btn {
+    padding: 10px 14px;
+    border: 1px solid #d4d4d8;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    transition: all .15s;
+    color: #18181b;
+}
+
+.brand-btn:hover { border-color: #a1a1aa; background: #f4f4f5; }
+.brand-btn.active { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+
+/* ---------- Products grid ---------- */
+.products-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.product-card {
+    border: 1px solid #e4e4e7;
+    border-radius: 10px;
+    padding: 8px;
+    cursor: pointer;
+    transition: all .15s;
+    position: relative;
+    background: #fff;
+}
+
+.product-card:hover { box-shadow: 0 0 0 2px #ec4899; }
+.product-card.selected { box-shadow: 0 0 0 2px #3b82f6; }
+
+.product-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.product-card .product-name {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 6px;
+}
+
+.product-card .product-type {
+    text-align: center;
+    font-size: 11px;
+    color: #71717a;
+}
+
+.product-card .selected-badge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: #3b82f6;
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* ---------- Selected items ---------- */
+.selected-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.selected-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f4f4f5;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.selected-item img {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.selected-item .item-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.selected-item .remove-btn {
+    background: none;
+    border: none;
+    color: #ef4444;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.placeholder-text {
+    color: #a1a1aa;
+    font-size: 14px;
+    padding: 8px 0;
+    text-align: center;
+    grid-column: 1 / -1;
+}

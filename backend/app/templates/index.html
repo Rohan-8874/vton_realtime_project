@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Virtual Try-On</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+    <div class="app-container">
+        <!-- Left: Camera / Mirror (70%) -->
+        <div class="mirror-section">
+            <video id="webcam" autoplay playsinline muted></video>
+            <!-- Pose landmark canvas -->
+            <canvas id="pose-canvas"></canvas>
+            <!-- Garment overlay canvas -->
+            <canvas id="overlay-canvas"></canvas>
+
+            <!-- AI Status -->
+            <div id="ai-status" class="ai-status loading">AI: Loading…</div>
+
+            <!-- Controls top-left -->
+            <div class="controls-panel">
+                <div class="control-row">
+                    <span>Layer:</span>
+                    <button id="btn-shirt-top" class="btn btn-sm active">Shirt Top</button>
+                    <button id="btn-pants-top" class="btn btn-sm">Pants Top</button>
+                </div>
+                <div class="control-row">
+                    <button id="btn-debug" class="btn btn-sm">Debug</button>
+                    <button id="btn-rotation" class="btn btn-sm active">Rotation</button>
+                </div>
+                <div id="debug-info" class="debug-info hidden">
+                    <div>FPS: <span id="fps-counter">0</span></div>
+                    <div>Shirt: <span id="debug-shirt">None</span></div>
+                    <div>Pants: <span id="debug-pants">None</span></div>
+                    <div>Tracking: <span id="debug-tracking">❌</span></div>
+                    <div>Rotation: <span id="debug-rotation">-</span></div>
+                </div>
+            </div>
+
+            <!-- Step into frame prompt -->
+            <div id="step-prompt" class="step-prompt hidden">Please step into frame</div>
+
+            <!-- Camera error -->
+            <div id="camera-error" class="camera-error hidden">
+                <div class="camera-error-icon">📷</div>
+                <div class="camera-error-text">Camera not available</div>
+                <div class="camera-error-hint" id="camera-error-hint">Please allow camera access</div>
+            </div>
+        </div>
+
+        <!-- Right: Sidebar (30%) -->
+        <div class="sidebar">
+            <!-- Brands -->
+            <div class="sidebar-section">
+                <h2>Partner Brands</h2>
+                <div id="brands-list" class="brands-list">
+                    <div class="placeholder-text">Loading brands…</div>
+                </div>
+            </div>
+
+            <!-- Products -->
+            <div class="sidebar-section">
+                <h2>Products</h2>
+                <div id="selected-items" class="selected-items"></div>
+                <div id="products-grid" class="products-grid">
+                    <div class="placeholder-text">Select a brand to view products</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MediaPipe -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/vision_bundle.mjs" type="module"></script>
+
+    <!-- App JS (order matters) -->
+    <script src="/static/js/fit-config.js"></script>
+    <script src="/static/js/orientation-logic.js"></script>
+    <script src="/static/js/garment-fitter.js"></script>
+    <script src="/static/js/garment-rotation.js"></script>
+    <script src="/static/js/pose-detection.js" type="module"></script>
+    <script src="/static/js/websocket-client.js"></script>
+    <script src="/static/js/app.js" type="module"></script>
+</body>
+</html>
